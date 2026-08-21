@@ -1,55 +1,45 @@
-# XOR Hashing
+# Subarray Even Frequency Queries (Random XOR Hashing)
 
-This folder contains a compact XOR-hashing template for fast subarray parity checks.
+You are given an array $A$ of $N$ integers ($1$-indexed: $1 \dots N$). A subarray $A[l \dots r]$ is called **balanced** if every distinct integer present in the subarray appears an **even** number of times.
 
-## Idea
+Process $Q$ queries. In each query, you are given two indices $l$ and $r$ ($1 \le l \le r \le N$). Determine whether the subarray $A[l \dots r]$ is balanced.
 
-Assign each value a random 64-bit key and build a prefix XOR array:
+### Input Format
 
-- `pref[i] = pref[i - 1] ^ hash[a[i]]`
+- The first line contains two integers $N$ and $Q$ (array size and number of queries).
+- The second line contains $N$ space-separated integers $A_1, A_2, \dots, A_N$.
+- The next $Q$ lines each contain two integers $l$ and $r$.
 
-For a subarray `[l, r]`, the XOR of its hashed values is:
+### Output Format
 
-- `pref[r] ^ pref[l - 1]`
+- For each query, print `YES` if all elements in the subarray appear an even number of times, or `NO` otherwise.
 
-If this value is `0`, then every element in the range appears an even number of times. This is exactly the parity condition behind many balanced-subarray problems.
+### Constraints
 
-## Why this works
+- $1 \le N, Q \le 2 \cdot 10^5$
+- $1 \le A_i \le 10^6$
+- $1 \le l \le r \le N$
 
-XOR is its own inverse, so for a multiset of values:
+---
 
-- an element appearing an even number of times cancels out
-- an element appearing an odd number of times survives
+### Example
 
-Thus, if the XOR of all values in the subarray is zero, every value has even frequency inside the range.
+#### Input
 
-## Indexing convention
-
-- Array and queries: `1-based` indexing
-- Prefix array: `pref[0] = 0`
-- Value mapping: `hash[1..MAX_VAL]`
-
-## Complexity
-
-- Preprocessing: `O(MAX_VAL + N)`
-- Query: `O(1)`
-- Collision probability: extremely small with 64-bit random keys
-
-## Files in this folder
-
-- `template.cpp`: reusable XOR hashing implementation
-- `solution.cpp`: sample contest-style solution using the same idea
-
-## Example usage
-
-For a query `[l, r]`:
-
-```cpp
-bool is_even_frequency = (pref[r] ^ pref[l - 1]) == 0ULL;
+```text
+6 4
+2 3 2 3 5 5
+1 4
+1 3
+5 6
+2 5
 ```
 
-This returns `true` when every value in the segment appears an even number of times.
+#### Output
 
-## Notes
-
-This is a practical contest technique, not a cryptographic hash. The randomization is used only to make collisions negligible in typical competitive programming settings.
+```text
+YES
+NO
+YES
+NO
+```
