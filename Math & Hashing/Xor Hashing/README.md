@@ -7,7 +7,7 @@ Process $Q$ queries. In each query, you are given two indices $l$ and $r$ ($1 \l
 ### Indexing Summary
 
 - **Array & Query Ranges $[l, r]$**: `1-based` ($1 \le l \le r \le N$)
-- **Value Space ($val[]$)**: `1-based` ($1 \dots \text{MAX\_VAL}$)
+- **Value Space ($val[]$)**: `1-based` ($1 \dots \text{MAX_VAL}$)
 - **Prefix XOR Array ($pref[]$)**: `1-based` ($0 \dots N$ with $pref[0] = 0$)
 
 ### Input Format
